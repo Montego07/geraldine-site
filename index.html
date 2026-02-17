@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Geraldine 💖</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        text-align: center;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(45deg, #ff4e50, #fc913a, #f9d423, #eae374);
+        background-size: 400% 400%;
+        animation: gradient 10s ease infinite;
+    }
+
+    @keyframes gradient {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+        margin-top: 40px;
+        font-size: 40px;
+        color: white;
+        text-shadow: 3px 3px 10px hotpink;
+    }
+
+    .images img {
+        width: 200px;
+        height: 200px;
+        margin: 10px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px white;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 22px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        position: absolute;
+        transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff0080;
+        color: white;
+        left: 40%;
+    }
+
+    #noBtn {
+        background-color: #333;
+        color: white;
+        left: 55%;
+    }
+
+    #message {
+        font-size: 50px;
+        color: white;
+        margin-top: 200px;
+        text-shadow: 3px 3px 15px black;
+    }
+
+    #cornerMsg {
+        position: fixed;
+        bottom: 10px;
+        right: 15px;
+        font-size: 12px;
+        color: white;
+        opacity: 0.7;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Geraldine 💕<br>Will you get back together with me?</h1>
+
+<div class="images">
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7">
+    <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+</div>
+
+<div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😢</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+// Make NO button run away
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Fireworks system
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework(x, y) {
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x: x,
+            y: y,
+            radius: 2,
+            color: `hsl(${Math.random()*360},100%,50%)`,
+            angle: Math.random() * 2 * Math.PI,
+            speed: Math.random() * 5 + 2,
+            life: 100
+        });
+    }
+}
+
+function animate() {
+    requestAnimationFrame(animate);
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.life--;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+}
+
+animate();
+
+// YES button celebration
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML += `
+        <div id="message">
+        YAYYYYYYY YOU LOVE ME AND WANT ME ❤️🔥<br>
+        let's create a playlist together 🎶
+        </div>
+
+        <iframe width="0" height="0"
+        src="https://www.youtube.com/embed/1dQw4w9WgXc?autoplay=1"
+        frameborder="0"
+        allow="autoplay">
+        </iframe>
+    `;
+
+    setInterval(() => {
+        createFirework(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height / 2
+        );
+    }, 500);
+});
+</script>
+
+</body>
+</html>
